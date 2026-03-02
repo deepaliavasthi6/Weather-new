@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enterprise Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2 class="section-title">5-Day Weather Forecast</h2>
+
+<div class="search-box">
+    <input type="text" id="cityInput" placeholder="Enter city name">
+    <button onclick="getWeather()">Search</button>
+</div>
+
+<div class="forecast-container" id="forecastContainer"></div>
+
+<div class="chart-container">
+    <canvas id="weatherChart"></canvas>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

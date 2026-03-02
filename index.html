@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enterprise Weather Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<div class="login-wrapper">
+
+    <div class="login-box">
+        <h1 class="logo">🌦 Enterprise Weather System</h1>
+
+        <div id="loginDateTime" class="datetime"></div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Enter Username" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Enter Password" required>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <p id="errorMsg" class="error"></p>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>Developed by Deepali Avasthi © 2026</p>
+</footer>
+
+<script>
+/* ===== Date & Time ===== */
+function updateLoginTime(){
+    const now = new Date();
+    document.getElementById("loginDateTime").innerText =
+        now.toLocaleString();
+}
+setInterval(updateLoginTime,1000);
+updateLoginTime();
+
+/* ===== Login Validation ===== */
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+
+    if(user === "" || pass === ""){
+        document.getElementById("errorMsg").innerText =
+            "Please enter valid username and password!";
+        return;
+    }
+
+    // Simple demo login
+      function login() {
+        const username = document.getElementById("usernamr").value;
+        const password = document.getElementById("password").value;
+        if(username !== "" && password !== "")
+      {
+        window.location.href = "dashboard.html";
+      }else {
+        alert("enter username and password");
+      }
+      }
+      {
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (username !== "" && password !== "") {
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Enter username and password");
+    }
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    login();
+});
+      }
+});
+</script>
+</body>
+</html>
